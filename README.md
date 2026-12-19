@@ -1,45 +1,33 @@
 # LEFT! LEFT! LEFT!
 
-An original Android-first rally driving prototype built with Unity 6 (baseline: 6000.0.32f1).
+Android-first 3D rally prototype. The active development and Android CI path is **Godot 4.3**, which is free and open source; no Unity account or Unity license is required for this build.
 
-## Requirements
-- Unity 6.0.32f1.
-- Android Build Support, Android SDK & NDK Tools, OpenJDK.
-- Internet access during the first Unity package resolution.
+## Open the Godot project
+1. Install Godot 4.3 Standard (not .NET).
+2. Import the folder `godot/` using the Godot Project Manager.
+3. Run `godot/scenes/main.tscn`.
 
-## Generate the prototype scene
-1. Open the repository in Unity Hub using Unity 6.0.32f1.
-2. Wait for package import and script compilation to finish.
-3. Choose **LEFT LEFT LEFT → Build Prototype Scene**.
-4. Open `Assets/Scenes/Main.unity` and press Play.
-5. For Android, switch the Build Profile to Android and build.
+The current build is an early playable greybox: a simple 3D track, placeholder car geometry, chase camera, touch buttons, keyboard controls, and a LAN host/client connection screen. It is not yet the final high-detail rally game.
 
-The current scene is a greybox prototype made from Unity primitives, not final Ultra-quality art.
+## Local multiplayer (Wi-Fi / hotspot)
+- Connect every phone to the same Wi-Fi router, or connect client phones to the host phone's hotspot.
+- Start the game on one phone and tap **إنشاء غرفة (HOST)**.
+- Read the host phone's local IP shown in the status line.
+- Enter that IP on the other phones and tap **انضمام (CLIENT)**.
+- The game uses ENet over local network on UDP port 7777. No online account, Internet relay, or external game server is used.
 
-## Controls
-- Left / Right: steering
-- دوس: throttle
-- فرامل: brake
-- انجراف: handbrake / drift
+Hotspot implementations sometimes block device-to-device traffic. If phones cannot see each other, use a Wi-Fi router or another hotspot device. Multiplayer networking is an initial prototype and still needs real multi-device testing, race-state synchronization, and gameplay polish.
 
-## Local multiplayer without Internet
-The project includes a direct LAN transport bootstrap in `Assets/Scripts/Networking/LanSessionBootstrap.cs`.
-- Connect all phones to the same Wi-Fi router, or turn on the host phone's personal hotspot and connect the other phones to it.
-- Start a host on one phone.
-- Other phones connect using the host phone's local IP address and port 7777.
-- No Internet connection, Lobby, Relay, or external server is needed for a local-network connection.
+## Android build
+GitHub Actions workflow: `.github/workflows/godot-android.yml`.
 
-Important: this is the LAN connection foundation only. A complete playable multiplayer race still needs a configured NetworkManager, a networked player-car prefab (NetworkObject + NetworkTransform), owner-only driving input, and synchronized race state. Those pieces must be wired into the generated scene and tested on multiple Android phones before LAN multiplayer can be called complete. Some Android hotspot implementations isolate clients; if that happens, use a normal Wi-Fi router or a different hotspot device.
+It downloads Godot 4.3 and its export templates, configures Android SDK/JDK, exports a debug APK, and uploads it as the artifact **LEFT-LEFT-LEFT-Android**. It does not require Unity secrets. Open the repository's Actions tab, select **Godot Android Build**, and run it manually if a push does not trigger it.
 
-## Android CI build
-GitHub Actions uses GameCI and requires a valid Unity license. Add the following repository Actions secrets:
-- `UNITY_LICENSE`: the Unity license file contents for the account/license used by CI.
-- `UNITY_EMAIL` and `UNITY_PASSWORD`: only if required by the chosen GameCI activation method.
-- Alternatively, configure `UNITY_SERIAL` if using a serial-based activation flow supported by GameCI.
+## Legacy Unity files
+The original Unity project files are retained temporarily for reference. The Unity workflow has been changed to manual-only and is no longer the active build path.
 
-A workflow cannot create an APK without a valid Unity license. Check the Actions run logs for license activation errors before treating a build as successful.
-
-## Current limitations
-- The current generated track and vehicle are prototype geometry, not production Ultra graphics.
-- LAN transport helper is present, but multiplayer car spawning, synchronized physics, lobby UI, and full race flow are not complete.
-- No Unity editor compile or multi-device Android test has been performed in this environment.
+## Known next steps
+- Validate the project in the Godot editor and fix any export or runtime issues reported by CI.
+- Replace placeholder geometry with detailed rally vehicles, terrain, track props, effects, and audio.
+- Add vehicle collision/physics, race laps/checkpoints, player names, lobby/ready state, and robust multiplayer authority.
+- Test LAN multiplayer and Android touch controls on multiple physical devices.
