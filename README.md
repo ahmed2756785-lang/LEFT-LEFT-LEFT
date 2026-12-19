@@ -1,20 +1,20 @@
-# LEFT! LEFT! LEFT! — Phase 2
+# LEFT! LEFT! LEFT!
 
-An original Android-first rally driving prototype built with Unity 6. This phase adds a generated playable test scene, a primitive rally car, a long road with safety barriers, chase camera, mobile touch controls, and fallback Rigidbody propulsion.
+An original Android-first rally driving prototype built with Unity 6 (baseline: 6000.0.32f1).
 
 ## Requirements
-- Unity 6 (project baseline: 6000.0.32f1).
+- Unity 6.0.32f1.
 - Android Build Support, Android SDK & NDK Tools, OpenJDK.
-- Internet access to resolve Packages/manifest.json.
+- Internet access during the first Unity package resolution.
 
-## Generate the playable scene
-1. Open the repository in Unity Hub using Unity 6.
+## Generate the prototype scene
+1. Open the repository in Unity Hub using Unity 6.0.32f1.
 2. Wait for package import and script compilation to finish.
-3. In the Unity menu choose LEFT LEFT LEFT → Build Prototype Scene.
-4. Open Assets/Scenes/Main.unity and press Play.
-5. For Android, choose Android in Build Profiles, switch platform, then build.
+3. Choose **LEFT LEFT LEFT → Build Prototype Scene**.
+4. Open `Assets/Scenes/Main.unity` and press Play.
+5. For Android, switch the Build Profile to Android and build.
 
-The editor builder creates the scene and adds it to Build Settings. The car is a greybox prototype made from Unity primitives; replace it with licensed/original 3D vehicle and track assets for production visuals.
+The current scene is a greybox prototype made from Unity primitives, not final Ultra-quality art.
 
 ## Controls
 - Left / Right: steering
@@ -22,8 +22,24 @@ The editor builder creates the scene and adds it to Build Settings. The car is a
 - فرامل: brake
 - انجراف: handbrake / drift
 
-## Online status
-Netcode host/client bootstrap remains a foundation only. This phase does not yet include Lobby/Relay matchmaking, network player spawning, synchronized vehicle physics, voice/radio communication, or production server hosting. Do not treat online multiplayer as complete.
+## Local multiplayer without Internet
+The project includes a direct LAN transport bootstrap in `Assets/Scripts/Networking/LanSessionBootstrap.cs`.
+- Connect all phones to the same Wi-Fi router, or turn on the host phone's personal hotspot and connect the other phones to it.
+- Start a host on one phone.
+- Other phones connect using the host phone's local IP address and port 7777.
+- No Internet connection, Lobby, Relay, or external server is needed for a local-network connection.
 
-## Build status
-Adding source files to GitHub does not execute Unity or prove that the project compiles. The generated scene is authored by the editor menu when Unity opens the project. Android CI still requires valid Unity license secrets and a configured Unity license.
+Important: this is the LAN connection foundation only. A complete playable multiplayer race still needs a configured NetworkManager, a networked player-car prefab (NetworkObject + NetworkTransform), owner-only driving input, and synchronized race state. Those pieces must be wired into the generated scene and tested on multiple Android phones before LAN multiplayer can be called complete. Some Android hotspot implementations isolate clients; if that happens, use a normal Wi-Fi router or a different hotspot device.
+
+## Android CI build
+GitHub Actions uses GameCI and requires a valid Unity license. Add the following repository Actions secrets:
+- `UNITY_LICENSE`: the Unity license file contents for the account/license used by CI.
+- `UNITY_EMAIL` and `UNITY_PASSWORD`: only if required by the chosen GameCI activation method.
+- Alternatively, configure `UNITY_SERIAL` if using a serial-based activation flow supported by GameCI.
+
+A workflow cannot create an APK without a valid Unity license. Check the Actions run logs for license activation errors before treating a build as successful.
+
+## Current limitations
+- The current generated track and vehicle are prototype geometry, not production Ultra graphics.
+- LAN transport helper is present, but multiplayer car spawning, synchronized physics, lobby UI, and full race flow are not complete.
+- No Unity editor compile or multi-device Android test has been performed in this environment.
