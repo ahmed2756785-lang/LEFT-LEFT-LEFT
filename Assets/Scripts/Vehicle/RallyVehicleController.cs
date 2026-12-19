@@ -80,6 +80,13 @@ namespace LeftLeftLeft.Vehicle
                     wheel.sidewaysFriction = sideways;
                 }
 
+            // Fallback propulsion keeps the prototype drivable before WheelColliders are authored.
+            if (driveWheels == null || driveWheels.Length == 0)
+                body.AddForce(transform.forward * throttle * motorTorque * 4.5f, ForceMode.Force);
+
+            if (brake > 0f && (allWheels == null || allWheels.Length == 0))
+                body.AddForce(-transform.forward * brake * 18f, ForceMode.Acceleration);
+
             body.AddForce(-transform.up * downforce * body.linearVelocity.magnitude, ForceMode.Force);
         }
     }
