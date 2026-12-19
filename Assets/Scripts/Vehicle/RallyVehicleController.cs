@@ -57,9 +57,16 @@ namespace LeftLeftLeft.Vehicle
             float targetSteer = steer * steeringSensitivity * maxSteerAngle * speedFactor;
             currentSteer = Mathf.MoveTowards(currentSteer, targetSteer, steeringResponse * maxSteerAngle * Time.fixedDeltaTime);
 
-            if (frontWheels != null)
+            if (frontWheels != null && frontWheels.Length > 0)
+            {
                 foreach (var wheel in frontWheels)
                     if (wheel != null) wheel.steerAngle = currentSteer;
+            }
+            else if (Mathf.Abs(steer) > 0.01f)
+            {
+                // Arcade yaw steering for the generated prototype until wheel colliders are installed.
+                body.AddTorque(Vector3.up * steer * steeringSensitivity * 950f * speedFactor, ForceMode.Force);
+            }
 
             if (driveWheels != null)
                 foreach (var wheel in driveWheels)
