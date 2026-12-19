@@ -2,8 +2,6 @@ name: Unity Android Build
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
 
 jobs:
   build-android:
