@@ -53,7 +53,9 @@ namespace LeftLeftLeft.EditorTools
                     Object.DestroyImmediate(wheel.GetComponent<Collider>());
                     wheel.GetComponent<Renderer>().sharedMaterial = MakeMaterial(new Color(0.025f, 0.025f, 0.03f));
                 }
-            return root.AddComponent<MobileDriveInput>() != null ? root : root;
+            var input = root.AddComponent<MobileDriveInput>();
+            input.Configure(root.GetComponent<RallyVehicleController>());
+            return root;
         }
         private static void AddCarPart(Transform parent, string name, Vector3 position, Vector3 scale, Color color)
         {
