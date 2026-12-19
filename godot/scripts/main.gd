@@ -221,6 +221,9 @@ func _send_spawn(peer_id: int) -> void:
 
 @rpc("any_peer", "call_remote", "unreliable")
 func _sync_car(peer_id: int, pose: Transform3D) -> void:
+    # Relay client transforms through the host to all other connected phones.
+    if multiplayer.is_server():
+        _sync_car.rpc(peer_id, pose)
     if not cars.has(peer_id):
         _spawn_player(peer_id)
     if peer_id != multiplayer.get_unique_id() and cars.has(peer_id):
