@@ -8,6 +8,7 @@ namespace LeftLeftLeft.Vehicle
         private float steering;
         private bool accelerating, braking, handbraking;
 
+        public void Configure(RallyVehicleController target) => vehicle = target;
         public void SetSteering(float value) => steering = Mathf.Clamp(value, -1f, 1f);
         public void PressThrottle() => accelerating = true;
         public void ReleaseThrottle() => accelerating = false;
